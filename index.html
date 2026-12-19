@@ -4,90 +4,486 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Code With Khushi</title>
+  <meta name="description" content="Khushi is a software engineer who makes videos about tech and AI. Free resources, weekly articles, and a way to work together."/>
+  <meta property="og:title" content="Code With Khushi"/>
+  <meta property="og:description" content="Free resources, weekly thoughts on tech, and a way to work together."/>
+  <meta property="og:image" content="https://www.codewithkhushi.com/assets/img/khushi.jpg"/>
+  <meta name="theme-color" content="#800606"/>
+  <!-- Fonts load from their official services (no font files in this repo):
+       Satoshi via Fontshare (ITF Free Font License), Instrument Serif via Google Fonts (SIL OFL). -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#0b0b0c; --card:#141417; --text:#e8e8ea; --muted:#a6a6ad; --brand:#6ae3ff; --accent:#b892ff; }
-    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Arial;background:var(--bg);color:var(--text)}
-    .wrap{max-width:1100px;margin:0 auto;padding:28px}
-    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
-    nav a{color:var(--muted);text-decoration:none;margin:0 10px;font-weight:600}
-    nav a:hover{color:var(--text)}
-    .hero{margin:48px 0;padding:32px;border:1px solid #232327;border-radius:18px;background:linear-gradient(180deg,#141417,transparent)}
-    .hero h1{font-size:36px;line-height:1.1;margin:0 0 10px}
-    .hero p{color:var(--muted);max-width:820px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
-    .card{background:var(--card);border:1px solid #232327;border-radius:16px;padding:18px}
-    .card h3{margin:0 0 8px;font-size:18px}
-    .list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
-    .list a{color:var(--brand);text-decoration:none} .list a:hover{text-decoration:underline}
-    .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#1d1d22;border:1px solid #2a2a31;color:var(--muted);font-size:12px}
-    footer{margin:48px 0;color:var(--muted);font-size:14px}
-    .section-title{display:flex;align-items:center;justify-content:space-between;margin-top:40px;margin-bottom:12px}
-    .section-title h2{margin:0;font-size:22px}
-    .ghost{opacity:.7}
+    :root{
+      --cherry:#800606; --cherry-2:#a4130f; --ice:#CFE4E8; --ice-2:#e8f2f4; --ink:#1a1214; --paper:#f6fafb;
+      --sans:"Satoshi",Helvetica,Arial,sans-serif; --serif:"Instrument Serif",Georgia,serif;
+      --r:22px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:var(--sans);font-weight:500;color:var(--ink);background:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    a{color:inherit} img{max-width:100%;height:auto;display:block}
+    em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--cherry)}
+    .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+    ::selection{background:var(--cherry);color:var(--ice)}
+
+    /* progress + cursor */
+    #progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--cherry);z-index:60}
+    #cursor{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--cherry);pointer-events:none;z-index:70;
+      transition:width .25s,height .25s,background .25s;mix-blend-mode:multiply;display:none}
+    #cursor.big{width:64px;height:64px;background:rgba(128,6,6,.18)}
+    @media (hover:hover) and (pointer:fine){ #cursor{display:block} }
+
+    /* header */
+    header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(246,250,251,.8);border-bottom:1px solid rgba(26,18,20,.06)}
+    header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:-.02em}
+    .logo span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--cherry);color:var(--ice);font-size:13px;letter-spacing:.02em}
+    nav{display:flex;gap:6px;align-items:center}
+    nav a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:999px;transition:background .2s}
+    nav a:hover{background:var(--ice)}
+    nav .cta{background:var(--cherry);color:var(--ice)} nav .cta:hover{background:var(--cherry-2)}
+    @media (max-width:720px){ nav a:not(.cta){display:none} }
+
+    /* hero */
+    .hero{position:relative;padding:64px 0 40px}
+    .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+    .kicker{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;background:var(--ice);padding:8px 14px;border-radius:999px}
+    .kicker i{width:8px;height:8px;border-radius:50%;background:var(--cherry);animation:pulse 1.6s infinite}
+    @keyframes pulse{50%{opacity:.25}}
+    h1{font-size:clamp(56px,9vw,124px);line-height:.92;letter-spacing:-.045em;margin:22px 0 22px;font-weight:900}
+    h1 em{font-size:1.08em;letter-spacing:-.02em;position:relative;display:inline-block;padding:0 .08em}
+    h1 .w{display:inline-block;opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+    h1 .w.in{opacity:1;transform:none}
+    .circle{position:absolute;left:-8%;top:-2%;width:116%;height:112%;overflow:visible;pointer-events:none}
+    .circle path{fill:none;stroke:var(--cherry);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.4s cubic-bezier(.65,0,.35,1) .9s}
+    .circle.in path{stroke-dashoffset:0}
+    .lead{font-size:clamp(18px,2.1vw,22px);line-height:1.5;max-width:560px;color:#3b3033}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:var(--sans);transition:transform .2s,background .2s,box-shadow .2s}
+    .btn.primary{background:var(--cherry);color:var(--ice);box-shadow:0 10px 30px -10px rgba(128,6,6,.6)}
+    .btn.primary:hover{background:var(--cherry-2)}
+    .btn.ghost{background:var(--ice);color:var(--ink)} .btn.ghost:hover{background:#bcd9df}
+    .btn .arr{transition:transform .2s} .btn:hover .arr{transform:translateX(4px)}
+
+    .photo-stage{position:relative;perspective:1000px;width:100%;max-width:400px;justify-self:center}
+    .photo{position:relative;border-radius:28px;overflow:hidden;transition:transform .2s ease-out;box-shadow:0 40px 80px -30px rgba(26,18,20,.45);border:6px solid #fff;rotate:2deg}
+    .photo img{width:100%;aspect-ratio:2/3;object-fit:cover}
+    .sticker{position:absolute;z-index:3;padding:10px 16px;border-radius:14px;font-weight:800;font-size:15px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:0 12px 24px -12px rgba(0,0,0,.35);white-space:nowrap}
+    .sticker:active{cursor:grabbing}
+    .sticker.c{background:var(--cherry);color:var(--ice)} .sticker.i{background:var(--ice);color:var(--ink)}
+    .sticker.s{background:#fff;color:var(--cherry);font-family:var(--serif);font-style:italic;font-weight:400;font-size:24px}
+    .drag-hint{display:block;text-align:right;margin-top:14px;font-size:13px;color:#7a6d70;font-weight:700}
+
+    @media (max-width:880px){
+      .hero{padding-top:36px}
+      .hero .wrap{grid-template-columns:1fr} .photo-stage{max-width:380px;width:84%;margin:10px auto 10px}
+    }
+
+    /* marquee */
+    .marquee{background:var(--cherry);color:var(--ice);overflow:hidden;padding:18px 0;rotate:-1.2deg;margin:40px -10px}
+    .marquee .track{display:flex;gap:44px;width:max-content;animation:scroll 28s linear infinite;font-weight:900;font-size:clamp(22px,3vw,34px);letter-spacing:-.02em;align-items:baseline}
+    .marquee em{color:var(--ice);font-size:1.15em}
+    .marquee:hover .track{animation-play-state:paused}
+    @keyframes scroll{to{transform:translateX(-50%)}}
+
+    section{padding:90px 0}
+    .eyebrow{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cherry)}
+    h2{font-size:clamp(40px,6vw,76px);line-height:.98;letter-spacing:-.04em;margin:12px 0 18px;font-weight:900}
+    .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+    .reveal.in{opacity:1;transform:none}
+
+    /* about */
+    .about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+    .about-photo{border-radius:var(--r);overflow:hidden;rotate:-2deg;border:6px solid #fff;box-shadow:0 30px 60px -30px rgba(26,18,20,.45);max-width:420px}
+    .about-photo img{aspect-ratio:3/4;object-fit:cover;width:100%}
+    .about p{font-size:19px;line-height:1.6;color:#3b3033}
+    .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+    .fact{background:var(--ice);border:0;border-radius:999px;padding:10px 16px;font-weight:700;font-size:15px;font-family:var(--sans);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+    .fact:hover,.fact.on{background:var(--cherry);color:var(--ice);transform:translateY(-2px)}
+    .fact-out{min-height:34px;margin-top:14px;font-family:var(--serif);font-style:italic;font-size:26px;color:var(--cherry)}
+    @media (max-width:880px){ .about .wrap{grid-template-columns:1fr} .about-photo{max-width:340px} }
+
+    /* terminal */
+    .term-sec{background:var(--ink);color:var(--ice)}
+    .term-sec h2{color:#fff} .term-sec .eyebrow{color:#ff8f87} .term-sec h2 em{color:#ff8f87}
+    .terminal{background:#0f0a0b;border:1px solid #3a2a2d;border-radius:18px;overflow:hidden;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;box-shadow:0 40px 80px -40px #000}
+    .term-bar{display:flex;gap:8px;padding:14px 16px;background:#1b1214;border-bottom:1px solid #3a2a2d}
+    .term-bar i{width:12px;height:12px;border-radius:50%;background:#5a3c40} .term-bar i:first-child{background:var(--cherry-2)}
+    .term-body{padding:18px 20px;height:320px;overflow:auto;line-height:1.6}
+    .term-body .muted{color:#8f8a8c} .term-body .hl{color:#ff8f87} .term-body .ice{color:var(--ice)}
+    .term-in{display:flex;gap:10px;align-items:center}
+    .term-in span{color:#ff8f87;white-space:nowrap}
+    .term-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:16px;caret-color:#ff8f87}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .chip{background:#2a1d20;color:var(--ice);border:1px solid #3a2a2d;border-radius:999px;padding:8px 14px;font-family:ui-monospace,Menlo,monospace;font-size:14px;cursor:pointer}
+    .chip:hover{background:var(--cherry);border-color:var(--cherry)}
+
+    /* resources */
+    .filters{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+    .filter{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:800;font-family:var(--sans);font-size:15px;cursor:pointer;transition:all .2s}
+    .filter.on,.filter:hover{background:var(--ink);color:var(--ice)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+    .card{position:relative;background:#fff;border-radius:var(--r);padding:26px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;
+      text-decoration:none;border:1px solid rgba(26,18,20,.08);transition:transform .25s,box-shadow .25s}
+    .card:hover{box-shadow:0 30px 60px -30px rgba(128,6,6,.45)}
+    .card .tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--ice);padding:6px 10px;border-radius:999px}
+    .card h3{font-size:24px;letter-spacing:-.02em;margin:18px 0 8px;font-weight:900}
+    .card p{margin:0;color:#5a4d50;line-height:1.5}
+    .card .go{margin-top:18px;font-weight:800;color:var(--cherry)}
+    .card.soon{background:transparent;border:2px dashed rgba(26,18,20,.2)} .card.soon .go{color:#7a6d70}
+    .card.hide{display:none}
+
+    /* articles */
+    .articles{background:var(--ice)}
+    .weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:30px}
+    .week{background:var(--paper);border-radius:var(--r);padding:28px;position:relative;overflow:hidden;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .25s}
+    .week:hover{transform:translateY(-6px) rotate(-.6deg)}
+    .week .num{position:absolute;top:-30px;right:10px;font-family:var(--serif);font-style:italic;font-size:170px;color:rgba(128,6,6,.12);line-height:1}
+    .week h3{font-size:30px;letter-spacing:-.02em;margin:0 0 8px;font-weight:900}
+    .week p{margin:0;color:#5a4d50}
+    .week.ghosty{background:transparent;border:2px dashed rgba(26,18,20,.25)}
+
+    /* work with me */
+    .work{background:var(--cherry);color:var(--ice);text-align:center;overflow:hidden;position:relative}
+    .work h2{color:#fff;font-size:clamp(48px,9vw,128px)} .work h2 em{color:var(--ice)}
+    .work .eyebrow{color:var(--ice);opacity:.85}
+    .work p{font-size:20px;max-width:620px;margin:0 auto 40px;line-height:1.5}
+    .magnet{display:inline-grid;place-items:center;align-content:center;width:min(300px,70vw);aspect-ratio:1;border-radius:50%;background:var(--ice);color:var(--cherry);
+      font-weight:900;font-size:26px;letter-spacing:-.02em;border:0;cursor:pointer;font-family:var(--sans);transition:transform .2s ease-out;animation:ring 2.4s infinite}
+    .magnet em{display:block;color:var(--cherry);font-size:44px;line-height:1}
+    @keyframes ring{0%{box-shadow:0 0 0 0 rgba(207,228,232,.45)}100%{box-shadow:0 0 0 40px rgba(207,228,232,0)}}
+    .work .mail{display:block;margin-top:34px;font-weight:700;opacity:.9}
+
+    /* modal */
+    .modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(26,18,20,.55);padding:20px}
+    .modal.open{display:grid;animation:fade .25s}
+    @keyframes fade{from{opacity:0}}
+    .sheet{background:var(--paper);border-radius:28px;max-width:560px;width:100%;padding:34px;position:relative;animation:up .35s cubic-bezier(.22,1,.36,1)}
+    @keyframes up{from{transform:translateY(30px);opacity:0}}
+    .sheet h3{font-size:38px;margin:0 0 6px;letter-spacing:-.03em;font-weight:900}
+    .sheet .x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:var(--ice);font-size:22px;cursor:pointer;color:var(--ink)}
+    .types{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+    .type{border:2px solid var(--cherry);color:var(--cherry);background:transparent;border-radius:999px;padding:10px 16px;font-weight:800;font-size:15px;cursor:pointer;font-family:var(--sans)}
+    .type.on{background:var(--cherry);color:var(--ice)}
+    .email-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border-radius:16px;padding:12px 12px 12px 18px;border:1px solid rgba(26,18,20,.1)}
+    .email-row code{flex:1;font-size:16px;font-weight:700;font-family:var(--sans);min-width:200px}
+    .sheet .wide{margin-top:16px;width:100%;justify-content:center}
+    #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:var(--ice);padding:14px 22px;border-radius:999px;font-weight:800;z-index:90;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+    #toast.show{transform:translate(-50%,0)}
+
+    footer{padding:40px 0 60px;background:var(--ink);color:#b9adb0}
+    footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+    footer a{color:var(--ice);font-weight:700;text-decoration:none;margin-left:18px}
+
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      h1 .w,.reveal{opacity:1;transform:none} .circle path{stroke-dashoffset:0}
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div style="display:flex;align-items:center;gap:10px">
-        <span class="pill">CWK</span>
-        <strong>Code With Khushi</strong>
-      </div>
+  <div id="progress"></div>
+  <div id="cursor"></div>
+
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#top"><span>CWK</span>Code With Khushi</a>
       <nav>
         <a href="#about">About</a>
         <a href="#resources">Resources</a>
         <a href="#articles">Articles</a>
-        <a class="ghost" href="#labs">Labs</a>
+        <a class="cta" href="#work" data-open>Work with me</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <section class="hero" id="about">
-      <h1>Hi, I'm Khushi.</h1>
-      <p>
-        I'm a software engineer and I make videos about tech and AI on Instagram.
-        This is where I keep my free resources and the things I write every week.
-      </p>
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="kicker"><i></i>New video is live on Instagram</span>
+          <h1>
+            <span class="w">Hi,</span> <span class="w">I'm</span><br>
+            <span class="w"><em>Khushi.<svg class="circle" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M150 8 C 240 4, 296 30, 290 64 C 284 100, 200 114, 140 112 C 70 110, 8 96, 10 60 C 12 26, 80 8, 168 12"/></svg></em></span>
+          </h1>
+          <p class="lead">I'm a software engineer and I make videos about tech and AI on Instagram. This is where I keep my free resources and the things I write every week.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#resources">Free resources <span class="arr">→</span></a>
+            <a class="btn ghost" href="#work" data-open>Work with me</a>
+          </div>
+        </div>
+        <div class="photo-stage" id="stage">
+          <div class="photo" id="photo"><img src="assets/img/khushi.jpg" alt="Khushi smiling at the camera" width="720" height="1080"></div>
+          <div class="sticker c" style="top:6%;left:-6%">software engineer</div>
+          <div class="sticker i" style="top:46%;right:-6%">makes videos about AI</div>
+          <div class="sticker s" style="bottom:10%;left:-4%">hello there</div>
+          <span class="drag-hint">psst, drag the stickers</span>
+        </div>
+      </div>
     </section>
 
-    <div class="section-title" id="resources"><h2>Resources</h2><a href="#" class="pill">All resources</a></div>
-    <div class="grid">
-      <div class="card">
-        <h3>Links</h3>
-        <ul class="list">
-          <li><a href="https://github.com/CodeWithKhushie" target="_blank">GitHub</a></li>
-          <li><a href="#" target="_blank">Notes (GDrive/Notion)</a></li>
-          <li><a href="#" target="_blank">PDFs & Docs</a></li>
-          <li><a href="#" target="_blank">Linktree-style Page (soon)</a></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Contact</h3>
-        <p>DM me on Instagram or email <a href="mailto:codewithkhushii@gmail.com">codewithkhushii@gmail.com</a></p>
+    <div class="marquee" aria-hidden="true">
+      <div class="track" id="track">
+        <span>AI</span><em>and you</em><span>Software engineering</span><em>explained</em><span>Free resources</span><em>every week</em><span>Thoughts on tech</span><em>honestly</em>
       </div>
     </div>
 
-    <div class="section-title" id="articles"><h2>Articles</h2><span class="pill">weekly · coming soon</span></div>
-    <div class="grid">
-      <article class="card">
-        <h3>My thoughts on tech</h3>
-        <p class="ghost">New every week</p>
-        <p>Weekly articles on AI, building and learning, plus conversations with people in tech.</p>
-      </article>
-    </div>
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="wrap">
+        <div class="about-photo reveal"><img src="assets/img/desk.jpg" alt="Khushi giving two thumbs up at her desk" width="520" height="700" loading="lazy"></div>
+        <div class="reveal">
+          <div class="eyebrow">About me</div>
+          <h2>I write code. <em>Then I explain it.</em></h2>
+          <p>I'm a software engineer, and on Instagram I talk about tech and AI in a way that actually makes sense. AI can write your code, but understanding it is still your job, and that's what I care about.</p>
+          <div class="facts">
+            <button class="fact" data-say="Software engineer by day.">What I do</button>
+            <button class="fact" data-say="Videos about tech and AI, on Instagram.">What I make</button>
+            <button class="fact" data-say="Free resources and weekly articles, right here.">What's here</button>
+          </div>
+          <div class="fact-out" id="factOut"></div>
+        </div>
+      </div>
+    </section>
 
-    <div class="section-title" id="labs"><h2>Next: Labs</h2><span class="pill">coming soon</span></div>
-    <div class="grid">
-      <div class="card"><h3>Mini Games</h3><p>JS/Canvas coding puzzles for DSA & algorithms.</p></div>
-      <div class="card"><h3>Helpdesk App</h3><p>Lightweight ticketing with FAQs + AI assistant.</p></div>
-      <div class="card"><h3>Booking + Newsletter</h3><p>Cal.com/Calendly integration & weekly digest.</p></div>
-    </div>
+    <!-- TERMINAL -->
+    <section class="term-sec" id="terminal">
+      <div class="wrap">
+        <div class="eyebrow reveal">Try it</div>
+        <h2 class="reveal">Talk to the <em>terminal</em></h2>
+        <div class="terminal reveal">
+          <div class="term-bar"><i></i><i></i><i></i></div>
+          <div class="term-body" id="termBody">
+            <div class="muted">Welcome to codewithkhushi.com</div>
+            <div class="muted">Type <span class="hl">help</span> and press enter, or tap a command below.</div>
+            <br>
+            <div class="term-in"><span>khushi@cwk ~ %</span><input id="termIn" aria-label="Terminal input" autocomplete="off" spellcheck="false" autocapitalize="off"></div>
+          </div>
+        </div>
+        <div class="chips">
+          <button class="chip" data-cmd="help">help</button>
+          <button class="chip" data-cmd="about">about</button>
+          <button class="chip" data-cmd="resources">resources</button>
+          <button class="chip" data-cmd="articles">articles</button>
+          <button class="chip" data-cmd="work">work</button>
+          <button class="chip" data-cmd="sudo hire khushi">sudo hire khushi</button>
+        </div>
+      </div>
+    </section>
 
-    <footer>
-      © <span id="y"></span> Code With Khushi · Built with love & lots of coffee.
-    </footer>
+    <!-- RESOURCES -->
+    <section id="resources">
+      <div class="wrap">
+        <div class="eyebrow reveal">Free resources</div>
+        <h2 class="reveal">Take what <em>helps.</em></h2>
+        <div class="filters reveal">
+          <button class="filter on" data-f="all">All</button>
+          <button class="filter" data-f="code">Code</button>
+          <button class="filter" data-f="ai">AI</button>
+          <button class="filter" data-f="learn">Learning</button>
+        </div>
+        <div class="cards" id="cards">
+          <a class="card tilt" data-cat="code" href="https://github.com/CodeWithKhushie" target="_blank" rel="noopener">
+            <span class="tag">Code</span>
+            <div><h3>My GitHub</h3><p>Projects and code from my videos.</p></div>
+            <span class="go">Open GitHub →</span>
+          </a>
+          <div class="card soon tilt" data-cat="ai">
+            <span class="tag">AI</span>
+            <div><h3>AI tools I use</h3><p>The tools from my videos, with how I use them.</p></div>
+            <span class="go">Coming soon</span>
+          </div>
+          <div class="card soon tilt" data-cat="learn">
+            <span class="tag">Learning</span>
+            <div><h3>Notes and guides</h3><p>Free notes you can download and learn from.</p></div>
+            <span class="go">Coming soon</span>
+          </div>
+          <div class="card soon tilt" data-cat="code">
+            <span class="tag">Code</span>
+            <div><h3>Code from the reels</h3><p>The code behind each video, so you can try it yourself.</p></div>
+            <span class="go">Coming soon</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARTICLES -->
+    <section class="articles" id="articles">
+      <div class="wrap">
+        <div class="eyebrow reveal">Every week</div>
+        <h2 class="reveal">My thoughts <em>on tech.</em></h2>
+        <p class="reveal" style="font-size:19px;max-width:620px;line-height:1.6;color:#3b3033">A new article every week: what I think about AI, building and learning, and sometimes a conversation with someone in tech.</p>
+        <div class="weeks">
+          <div class="week reveal"><span class="num">01</span><h3>Week one</h3><p>First article is coming soon.</p></div>
+          <div class="week ghosty reveal"><span class="num">02</span><h3>Interviews</h3><p>Conversations with people in tech.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK WITH ME -->
+    <section class="work" id="work">
+      <div class="wrap">
+        <div class="eyebrow reveal">Brands, collabs, speaking</div>
+        <h2 class="reveal">Let's work <em>together.</em></h2>
+        <p class="reveal">Want to partner on a video, have me speak, or just say hi? Tap the button and send me an email.</p>
+        <button class="magnet" id="magnet" data-open>Work<em>with me</em></button>
+        <span class="mail">or email codewithkhushii@gmail.com</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="y"></span> Code With Khushi</span>
+      <span><a href="https://github.com/CodeWithKhushie" target="_blank" rel="noopener">GitHub</a><a href="mailto:codewithkhushii@gmail.com">Email</a></span>
+    </div>
+  </footer>
+
+  <!-- work-with-me sheet -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="sheet">
+      <button class="x" id="close" aria-label="Close">×</button>
+      <h3 id="mTitle">Let's <em>talk.</em></h3>
+      <p style="margin:0;color:#5a4d50">What's it about?</p>
+      <div class="types">
+        <button class="type on" data-subj="Brand collaboration">Brand collab</button>
+        <button class="type" data-subj="Speaking invitation">Speaking</button>
+        <button class="type" data-subj="Interview request">Interview</button>
+        <button class="type" data-subj="Hello">Just saying hi</button>
+      </div>
+      <div class="email-row"><code id="email">codewithkhushii@gmail.com</code><button class="btn ghost" id="copy" style="padding:10px 16px">Copy</button></div>
+      <a class="btn primary wide" id="mailto" href="mailto:codewithkhushii@gmail.com">Write the email <span class="arr">→</span></a>
+    </div>
   </div>
-  <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+  <div id="toast">Email copied</div>
+
+  <script>
+  (() => {
+    const EMAIL = "codewithkhushii@gmail.com";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    $("#y").textContent = new Date().getFullYear();
+
+    // hero words + hand-drawn circle
+    $$("h1 .w").forEach((w, i) => setTimeout(() => w.classList.add("in"), 120 + i * 140));
+    setTimeout(() => $(".circle").classList.add("in"), 200);
+
+    // scroll progress + reveal on scroll
+    const bar = $("#progress");
+    addEventListener("scroll", () => { const h = document.documentElement; bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + "%"; }, { passive: true });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 });
+    $$(".reveal").forEach((el) => io.observe(el));
+
+    // marquee: duplicate content for a seamless loop
+    const track = $("#track"); track.innerHTML += track.innerHTML;
+
+    // custom cursor (mouse only)
+    if (fine) {
+      const c = $("#cursor"); let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+      addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; });
+      (function loop() { cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; c.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
+      document.addEventListener("pointerover", (e) => c.classList.toggle("big", !!e.target.closest("a,button,.sticker,input")));
+    }
+
+    // 3D tilt: hero photo follows the mouse, cards lean toward it
+    if (fine && !reduce) {
+      const stage = $("#stage"), photo = $("#photo");
+      stage.addEventListener("pointermove", (e) => {
+        const r = stage.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+        photo.style.transform = `rotateY(${px * 14}deg) rotateX(${-py * 14}deg)`;
+      });
+      stage.addEventListener("pointerleave", () => (photo.style.transform = ""));
+      $$(".tilt").forEach((el) => {
+        el.addEventListener("pointermove", (e) => {
+          const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+          el.style.transform = `perspective(800px) rotateY(${px * 8}deg) rotateX(${-py * 8}deg) translateY(-4px)`;
+        });
+        el.addEventListener("pointerleave", () => (el.style.transform = ""));
+      });
+    }
+
+    // draggable stickers (mouse + touch)
+    $$(".sticker").forEach((s, i) => {
+      let sx = null, sy = 0, ox = 0, oy = 0, dx = 0, dy = 0;
+      s.style.rotate = [-4, 3, -2][i % 3] + "deg";
+      s.addEventListener("pointerdown", (e) => { s.setPointerCapture(e.pointerId); sx = e.clientX; sy = e.clientY; s.style.zIndex = 5; });
+      s.addEventListener("pointermove", (e) => { if (sx === null) return; dx = ox + e.clientX - sx; dy = oy + e.clientY - sy; s.style.translate = `${dx}px ${dy}px`; });
+      const end = () => { if (sx === null) return; ox = dx; oy = dy; sx = null; s.style.zIndex = 3; };
+      s.addEventListener("pointerup", end); s.addEventListener("pointercancel", end);
+    });
+
+    // about facts: type out a line
+    $$(".fact").forEach((b) => b.addEventListener("click", () => {
+      $$(".fact").forEach((x) => x.classList.toggle("on", x === b));
+      const out = $("#factOut"), txt = b.dataset.say; let i = 0;
+      const tick = () => { out.textContent = txt.slice(0, ++i); if (i < txt.length) setTimeout(tick, reduce ? 0 : 22); }; tick();
+    }));
+
+    // resource filters
+    $$(".filter").forEach((b) => b.addEventListener("click", () => {
+      $$(".filter").forEach((x) => x.classList.toggle("on", x === b));
+      $$("#cards .card").forEach((c) => c.classList.toggle("hide", b.dataset.f !== "all" && c.dataset.cat !== b.dataset.f));
+    }));
+
+    // terminal
+    const body = $("#termBody"), input = $("#termIn"), line = input.parentElement;
+    const esc = (t) => t.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+    const print = (html, cls = "") => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; body.insertBefore(d, line); body.scrollTop = body.scrollHeight; };
+    const go = (id) => setTimeout(() => document.getElementById(id).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }), 600);
+    const cmds = {
+      help: () => print('commands: <span class="hl">about</span> · <span class="hl">resources</span> · <span class="hl">articles</span> · <span class="hl">work</span> · <span class="hl">email</span> · <span class="hl">clear</span>'),
+      about: () => print('<span class="ice">Khushi</span>: software engineer, makes videos about tech and AI.'),
+      resources: () => { print("opening free resources…", "muted"); go("resources"); },
+      articles: () => { print("a new article every week. the first one is coming soon.", "muted"); go("articles"); },
+      work: () => { print("opening the work-with-me form…", "muted"); setTimeout(openModal, 500); },
+      email: () => print(`<a href="mailto:${EMAIL}" class="hl">${EMAIL}</a>`),
+      "sudo hire khushi": () => { print("[sudo] access granted 😄", "hl"); setTimeout(openModal, 600); },
+      ls: () => print("about.txt  resources/  articles/  work-with-me.sh"),
+      whoami: () => print("a curious visitor. welcome!"),
+      clear: () => [...body.children].forEach((d) => { if (d !== line) d.remove(); }),
+    };
+    const run = (raw) => {
+      const c = raw.trim().toLowerCase(); if (!c) return;
+      print(`<span class="hl">khushi@cwk ~ %</span> ${esc(c)}`);
+      (cmds[c] || (() => print(`command not found: ${esc(c)}. try <span class="hl">help</span>`, "muted")))();
+    };
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") { run(input.value); input.value = ""; } });
+    $$(".chip").forEach((b) => b.addEventListener("click", () => run(b.dataset.cmd)));
+    body.addEventListener("click", () => input.focus({ preventScroll: true }));
+
+    // magnetic "work with me" button
+    const mag = $("#magnet");
+    if (fine && !reduce) {
+      const zone = $("#work");
+      zone.addEventListener("pointermove", (e) => {
+        const r = mag.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        mag.style.transform = Math.hypot(dx, dy) < 320 ? `translate(${dx * 0.25}px,${dy * 0.25}px) scale(1.04)` : "";
+      });
+      zone.addEventListener("pointerleave", () => (mag.style.transform = ""));
+    }
+
+    // work-with-me sheet
+    const modal = $("#modal"), mailto = $("#mailto");
+    const setSubject = (s) => (mailto.href = `mailto:${EMAIL}?subject=${encodeURIComponent(s + " · Code With Khushi")}`);
+    function openModal(e) { if (e) e.preventDefault(); modal.classList.add("open"); document.body.style.overflow = "hidden"; $("#close").focus(); }
+    const closeModal = () => { modal.classList.remove("open"); document.body.style.overflow = ""; };
+    $$("[data-open]").forEach((b) => b.addEventListener("click", openModal));
+    $("#close").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+    $$(".type").forEach((b) => b.addEventListener("click", () => { $$(".type").forEach((x) => x.classList.toggle("on", x === b)); setSubject(b.dataset.subj); }));
+    setSubject("Brand collaboration");
+    const toast = (t) => { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1800); };
+    $("#copy").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(EMAIL); toast("Email copied"); }
+      catch { const r = document.createRange(); r.selectNode($("#email")); getSelection().removeAllRanges(); getSelection().addRange(r); toast("Select and copy the email"); }
+    });
+  })();
+  </script>
 </body>
 </html>
